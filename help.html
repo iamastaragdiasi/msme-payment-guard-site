@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Help - MSME Payment Guard</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#1c2430}table{border-collapse:collapse}td,th{border:1px solid #d8dee6;padding:6px 8px}nav a{margin-right:14px}</style><nav><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support and FAQ</a></nav><h1>MSME Payment Guard: Help</h1>
+<p><strong>For help only. Confirm with your CA.</strong> The extension applies the simple rules below to what is in your books. It does not give legal or tax advice and does not file or pay anything.</p>
+<h2>Set up (organisation admin)</h2>
+<ol>
+<li>Install the extension from Zoho Marketplace and authorise its connection. It asks to read bills and contacts.</li>
+<li>For each supplier (vendor), the MSME type is read from Zoho Books' own setting first ("This vendor is MSME registered": Micro, Small or Medium). If that is empty, the extension's <strong>MSME type</strong> field is used. Fill the extension's field for <strong>traders</strong>, and for vendors not marked in Zoho Books. "Trader" in the extension's field applies even if Zoho marks the vendor MSME registered. If the two differ, the vendor is flagged; otherwise Zoho's value is used. With both empty, the vendor shows "Type not set" and is left out of the totals.</li>
+<li>If you have a written agreement with the supplier, enter the number of days in <strong>Agreed days</strong>. Leave it blank if there is none.</li>
+<li>Optional: on a bill, enter <strong>Acceptance date</strong> if it differs from the bill date (blank means the bill date), and tick <strong>Capital purchase</strong> if it is one. For the Form 1 view, the vendor's PAN in Zoho Books is used; the extension's <strong>PAN</strong> field is the fallback.</li>
+<li>Open MSME Payment Guard.</li>
+</ol>
+<h2>Rules used</h2>
+<ul>
+<li>Only micro and small suppliers are tracked. Traders show "Check with CA". Medium suppliers show "Not tracked".</li>
+<li>No written agreement: last date = acceptance date + 15 days.</li>
+<li>Written agreement: acceptance date + agreed days, at most 45.</li>
+<li>Paying on the last date counts as on time.</li>
+<li>Unpaid amount = the bill's balance in Zoho Books.</li>
+<li><strong>Amount not deductible (year)</strong> = unpaid amount on 31 March, on bills accepted in that year, where the last date is before 31 March. It is the unpaid bill amount, <strong>not a tax amount</strong>. Before 31 March it assumes nothing more is paid.</li>
+<li>A bill paid late but on or before 31 March is not counted.</li>
+<li>From tax year 2026-27 the law shown is Section 37(2)(g), Income-tax Act 2025. For FY 2025-26 and earlier it is Section 43B(h), Income-tax Act 1961.</li>
+</ul>
+<h2>Flagged "confirm with CA"</h2>
+<ul>
+<li>GST inside the figure (when input credit is claimed it may not be an expense)</li>
+<li>Capital purchases (not an expense deduction)</li>
+<li>Unpaid bills from earlier years (shown separately, not counted again)</li>
+<li>Bills unpaid on 31 March whose later last date was then missed (not counted)</li>
+<li>MSMED interest: not calculated; section 23 of that Act says it is not deductible</li>
+</ul>
+<h2>GST 180 days</h2>
+<p>Lists unpaid and part-paid invoices with GST from all suppliers: days left to day 180 from the invoice date, and the input credit on the unpaid part. Reverse charge bills are left out. It assumes input credit was claimed, does not detect supplies treated as paid by law (Schedule I, section 15(2)(b)) and does not calculate interest. It is separate from the income-tax figure.</p>
+<h2>MSME Form 1 (companies)</h2>
+<p>For each micro and small supplier, by half-year: paid within 45 days of acceptance, paid after, outstanding up to 45 days, outstanding over 45 days. Credit notes reduce what is outstanding and are not counted as payments. The export is working data, <strong>not the MCA upload template</strong>; TReDS is not separated and you add the reason for delay. If the PAN comes back masked or empty, the export says so and you fill it in. Confirm the due date and whether you must file with your CA.</p>
+<h2>Statuses</h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overdue</td>
+<td>Unpaid and the last date has passed</td>
+</tr>
+<tr>
+<td>Due in 7 days</td>
+<td>Last date is today or within 7 days</td>
+</tr>
+<tr>
+<td>Not yet due</td>
+<td>Last date is further away</td>
+</tr>
+<tr>
+<td>Type not set</td>
+<td>The vendor has no MSME type. <strong>Not counted in totals</strong></td>
+</tr>
+<tr>
+<td>Check data</td>
+<td>A date or exchange rate could not be read. <strong>Not counted in totals</strong></td>
+</tr>
+<tr>
+<td>Check with CA / Not tracked</td>
+<td>Trader / medium</td>
+</tr>
+</tbody>
+</table>
+<h2>Limits you should know</h2>
+<ul>
+<li>Your view lists <strong>unpaid</strong> bills. Draft and void bills are left out.</li>
+<li>Advances and vendor credits reduce a balance only after you apply them to the bill.</li>
+<li>When you view a year that has ended: bills from that year and bills still unpaid are checked. An older bill paid after that 31 March is not shown.</li>
+<li>The Form 1 view reads unpaid bills and paid bills dated up to a year before the half-year. An older bill paid in the half-year is missed.</li>
+<li>Foreign currency bills are converted at the bill's exchange rate.</li>
+<li>Disputes, partial acceptance and objections to goods are not handled.</li>
+</ul>
+<h2>Large lists and API limits</h2>
+<p>The extension reads one record for each supplier and each tracked unpaid bill, plus one for every 200 bills. The GST view reads every unpaid bill. The Form 1 view also reads recently paid ones. These count against your organisation's Zoho Books API limits (100 a minute; 1,000 to 10,000 a day by plan). It reads at about 75 a minute, so 750 records take about 10 minutes. It asks before a large load, and you can cancel. It shows no totals for a part-loaded list. Keep the screen open while it loads.</p>
+<h2>Problems</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Could not reach Zoho Books</td>
+<td>Check the connection is authorised in the extension's settings, then reload</td>
+</tr>
+<tr>
+<td>MSME type field was not found</td>
+<td>Send us the message text</td>
+</tr>
+<tr>
+<td>Daily API limit is used up</td>
+<td>Try again tomorrow</td>
+</tr>
+</tbody>
+</table>
+<p>Support: iamastarag@zohomail.in. We reply within 4 days.</p></html>
